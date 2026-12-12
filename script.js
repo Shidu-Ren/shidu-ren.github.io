@@ -3,6 +3,45 @@ const menuToggle = document.querySelector(".menu-toggle");
 const navLinks = document.querySelector(".nav-links");
 const sectionLinks = document.querySelectorAll(".nav-links a");
 
+const photoLinks = [...document.querySelectorAll(".photo-gallery a")];
+const viewer = document.querySelector(".photo-viewer");
+
+if (viewer?.showModal && photoLinks.length) {
+  const image = viewer.querySelector("img");
+  const caption = viewer.querySelector("p");
+  const [previous, next] = viewer.querySelectorAll(".photo-controls button");
+  let current = 0;
+
+  function showPhoto(index) {
+    current = (index + photoLinks.length) % photoLinks.length;
+    const link = photoLinks[current];
+    image.alt = link.querySelector("img").alt;
+    image.src = link.href;
+    const label = link.closest("figure").querySelector("figcaption");
+    caption.textContent = label.firstChild.textContent.trim() + " · " + label.querySelector("em").textContent;
+  }
+
+  photoLinks.forEach((link, index) => {
+    link.addEventListener("click", (event) => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      showPhoto(index);
+      viewer.showModal();
+    });
+  });
+
+  previous.addEventListener("click", () => showPhoto(current - 1));
+  next.addEventListener("click", () => showPhoto(current + 1));
+  viewer.querySelector(".photo-close").addEventListener("click", () => viewer.close());
+  viewer.addEventListener("click", (event) => {
+    if (event.target === viewer) viewer.close();
+  });
+  viewer.addEventListener("keydown", (event) => {
+    if (event.key === "ArrowLeft") showPhoto(current - 1);
+    if (event.key === "ArrowRight") showPhoto(current + 1);
+  });
+}
+
 const newsItems = Array.from(document.querySelectorAll("#news-list > .news-item"));
 const newsToggle = document.querySelector(".news-toggle");
 const newsPreviewLimit = 10;

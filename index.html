@@ -13,8 +13,8 @@
       rel="icon"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23101010'/%3E%3Ctext x='32' y='40' font-family='Georgia,serif' font-size='24' text-anchor='middle' fill='white'%3ESR%3C/text%3E%3C/svg%3E"
     />
-    <link rel="stylesheet" href="style.css?v=aligned-sections-20261022-1" />
-    <link rel="stylesheet" href="mediaqueries.css?v=aligned-sections-20261022-1" />
+    <link rel="stylesheet" href="style.css?v=photos-20261212" />
+    <link rel="stylesheet" href="mediaqueries.css?v=photos-20261212" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -54,6 +54,7 @@
           <li><a href="#experience">Experience</a></li>
           <li><a href="#education">Education</a></li>
           <li><a href="#service">Service</a></li>
+          <li><a href="#photos">Photos</a></li>
           <li hidden><a href="#project">Project</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>
@@ -109,15 +110,6 @@
           </div>
         </div>
 
-      </section>
-
-      <section class="photo-strip" aria-label="Life photos">
-        <figure>
-          <img src="./assets/profile-raptors.jpg" alt="Shidu Ryan Ren in Toronto" />
-        </figure>
-        <figure>
-          <img src="./assets/profile-concert.jpg" alt="Shidu Ryan Ren at an outdoor event" />
-        </figure>
       </section>
 
       <section class="section news-section" id="news">
@@ -565,9 +557,40 @@
         </article>
       </section>
 
-      <section class="section contact-section" id="contact">
+      <section class="section photos-section" id="photos" aria-labelledby="photos-label">
         <div class="section-label">
           <span>06</span>
+          <p id="photos-label">Photos</p>
+        </div>
+
+        <div class="photo-gallery">
+          <figure>
+            <a href="./assets/neurips-atlanta.jpg" aria-label="Enlarge NeurIPS 2026 photo">
+              <img src="./assets/neurips-atlanta-sm.jpg" width="1080" height="810" loading="lazy"
+                alt="Shidu Ren in front of the NeurIPS 2026 skyline sign in Atlanta" />
+            </a>
+            <figcaption>NeurIPS 2026 <em>Atlanta</em></figcaption>
+          </figure>
+          <figure>
+            <a href="./assets/profile-concert.jpg" aria-label="Enlarge BLACKPINK concert photo">
+              <img src="./assets/concert-sm.jpg" width="600" height="800" loading="lazy"
+                alt="Shidu Ren outside BLACKPINK’s Deadline tour venue under a blue sky" />
+            </a>
+            <figcaption>BLACKPINK <em>Toronto</em></figcaption>
+          </figure>
+          <figure>
+            <a href="./assets/profile-raptors.jpg" aria-label="Enlarge Toronto Raptors photo">
+              <img src="./assets/raptors-sm.jpg" width="960" height="720" loading="lazy"
+                alt="Shidu Ren in a blue jacket beside a red-lit Toronto Raptors tunnel" />
+            </a>
+            <figcaption>Raptors <em>Toronto</em></figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="section contact-section" id="contact">
+        <div class="section-label">
+          <span>07</span>
           <p>Contact</p>
         </div>
 
@@ -597,6 +620,15 @@
       <p>AI research portfolio · GitHub Pages</p>
     </footer>
 
-    <script src="script.js?v=collapsible-news-20261016-1"></script>
+    <dialog class="photo-viewer" aria-label="Photo viewer">
+      <button type="button" class="photo-close" aria-label="Close photo viewer" autofocus>×</button>
+      <img alt="" />
+      <div class="photo-controls">
+        <button type="button" aria-label="Previous photo">←</button>
+        <p aria-live="polite"></p>
+        <button type="button" aria-label="Next photo">→</button>
+      </div>
+    </dialog>
+    <script src="script.js?v=photos-20261212"></script>
   </body>
 </html>

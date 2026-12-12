@@ -380,34 +380,110 @@ button:focus-visible {
   border-color: var(--line);
 }
 
-.photo-strip {
+.photo-gallery {
   display: grid;
-  gap: clamp(12px, 1.8vw, 24px);
-  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
-  margin: 0 auto;
-  max-width: 1080px;
-  padding: clamp(24px, 4vw, 56px) clamp(20px, 6vw, 88px) 0;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: clamp(14px, 1.6vw, 22px);
 }
 
-.photo-strip figure {
-  background: var(--ink);
-  height: clamp(190px, 24vw, 300px);
+.photo-gallery figure {
+  min-width: 0;
+}
+
+.photo-gallery a {
+  display: block;
+  aspect-ratio: 2 / 3;
   overflow: hidden;
-  width: 100%;
+  cursor: zoom-in;
+  background: var(--line);
 }
 
-.photo-strip img {
+.photo-gallery figure:first-child a {
+  aspect-ratio: 4 / 3;
+}
+
+.photo-gallery img {
+  width: 100%;
   height: 100%;
   object-fit: cover;
-  width: 100%;
 }
 
-.photo-strip figure:first-child img {
-  object-position: center 62%;
+.photo-gallery figure:last-child img {
+  object-position: 32% center;
 }
 
-.photo-strip figure:nth-child(2) img {
-  object-position: center 54%;
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .photo-gallery img {
+    transition: transform 450ms ease;
+  }
+
+  .photo-gallery a:hover img {
+    transform: scale(1.035);
+  }
+}
+
+.photo-gallery figcaption {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  margin-top: 12px;
+  font-family: var(--serif);
+  font-size: clamp(1rem, 1.45vw, 1.2rem);
+}
+
+.photo-gallery em {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+body:has(.photo-viewer[open]) {
+  overflow: hidden;
+}
+
+.photo-viewer {
+  background: transparent;
+  color: white;
+  border: 0;
+  margin: auto;
+  max-width: 94vw;
+  max-height: 100dvh;
+  padding-top: 48px;
+}
+
+.photo-viewer::backdrop {
+  background: rgba(10, 10, 10, 0.95);
+}
+
+.photo-viewer img {
+  max-height: calc(100dvh - 112px);
+  max-width: min(94vw, 1440px);
+  margin-inline: auto;
+}
+
+.photo-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  text-align: center;
+  font-family: var(--serif);
+}
+
+.photo-viewer button {
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  border: 0;
+  width: 48px;
+  height: 48px;
+  font-size: 1.6rem;
+}
+
+.photo-close {
+  position: absolute;
+  top: 0;
+  right: 0;
 }
 
 .opening-strip {

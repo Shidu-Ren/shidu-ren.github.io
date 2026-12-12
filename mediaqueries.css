@@ -15,6 +15,10 @@
 }
 
 @media screen and (max-width: 1020px) {
+  .nav-links {
+    gap: 16px;
+  }
+
   .paper-feature {
     grid-template-columns: 1fr;
   }
@@ -143,8 +147,17 @@
     padding-inline: 24px;
   }
 
-  .photo-strip {
-    padding-inline: 24px;
+  .photo-gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 24px;
+  }
+
+  .photo-gallery figure:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .photo-gallery a {
+    aspect-ratio: 4 / 5;
   }
 
   .education-card {
@@ -223,17 +236,10 @@
     min-height: 50px;
   }
 
-  .photo-strip {
-    gap: 8px;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    padding: 16px 18px 0;
-  }
-
-  .photo-strip figure,
-  .photo-strip figure:nth-child(2) {
-    aspect-ratio: 3 / 4;
-    grid-column: auto;
-    height: auto;
+  .photo-gallery figcaption {
+    flex-direction: column;
+    gap: 0;
+    margin-top: 8px;
   }
 
   .section {
