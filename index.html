@@ -13,8 +13,8 @@
       rel="icon"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23101010'/%3E%3Ctext x='32' y='40' font-family='Georgia,serif' font-size='24' text-anchor='middle' fill='white'%3ESR%3C/text%3E%3C/svg%3E"
     />
-    <link rel="stylesheet" href="style.css?v=photos-20261212" />
-    <link rel="stylesheet" href="mediaqueries.css?v=photos-20261212" />
+    <link rel="stylesheet" href="style.css?v=blog-20261213" />
+    <link rel="stylesheet" href="mediaqueries.css?v=blog-20261213" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -49,6 +49,7 @@
         </button>
 
         <ul class="nav-links" id="site-menu">
+          <li><a href="#blog">Blog</a></li>
           <li><a href="#news">News</a></li>
           <li><a href="#publications">Publications</a></li>
           <li><a href="#experience">Experience</a></li>
@@ -112,9 +113,32 @@
 
       </section>
 
-      <section class="section news-section" id="news">
+      <section class="section blog-section" id="blog" aria-labelledby="blog-label">
         <div class="section-label">
           <span>01</span>
+          <p id="blog-label">Blog</p>
+        </div>
+
+        <article class="blog-post">
+          <a href="https://index.openrsi.foundation/blog/2026/openrsi-funplus/"
+             target="_blank" rel="noopener noreferrer" aria-labelledby="openrsi-funplus-title">
+            <img src="./assets/openrsi-funplus.png" alt="" width="1200" height="630" loading="lazy" />
+            <div>
+              <p class="blog-meta">OpenRSI × FunPlus <time datetime="2026-12">December 2026</time></p>
+              <h2 id="openrsi-funplus-title">How RSI Picks Winning Ads Before Launch</h2>
+              <p class="blog-summary">
+                Which of two ads will get more clicks? We let an AI agent use past campaign results
+                to revise its own playbook for judging ads, without retraining the model.
+              </p>
+              <span class="blog-read">Read article <span aria-hidden="true">↗</span></span>
+            </div>
+          </a>
+        </article>
+      </section>
+
+      <section class="section news-section" id="news">
+        <div class="section-label">
+          <span>02</span>
           <p>News</p>
         </div>
 
@@ -190,7 +214,7 @@
 
       <section class="section paper-section" id="publications">
         <div class="section-label">
-          <span>02</span>
+          <span>03</span>
           <p>Publications</p>
         </div>
 
@@ -378,7 +402,7 @@
 
       <section class="section experience-section" id="experience">
         <div class="section-label">
-          <span>03</span>
+          <span>04</span>
           <p>Experience</p>
         </div>
 
@@ -474,7 +498,7 @@
 
       <section class="section education-section" id="education">
         <div class="section-label">
-          <span>04</span>
+          <span>05</span>
           <p>Education</p>
         </div>
 
@@ -495,7 +519,7 @@
 
       <section class="section service-section" id="service">
         <div class="section-label">
-          <span>05</span>
+          <span>06</span>
           <p>Academic Service</p>
         </div>
 
@@ -559,7 +583,7 @@
 
       <section class="section photos-section" id="photos" aria-labelledby="photos-label">
         <div class="section-label">
-          <span>06</span>
+          <span>07</span>
           <p id="photos-label">Photos</p>
         </div>
 
@@ -590,7 +614,7 @@
 
       <section class="section contact-section" id="contact">
         <div class="section-label">
-          <span>07</span>
+          <span>08</span>
           <p>Contact</p>
         </div>
 
