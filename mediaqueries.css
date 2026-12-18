@@ -392,18 +392,6 @@
     padding-top: 14px;
   }
 
-  .service-item {
-    padding: 16px 0;
-  }
-
-  .service-heading {
-    font-size: 0.68rem;
-  }
-
-  .service-item a {
-    font-size: 1.08rem;
-  }
-
   .contact-layout {
     gap: 22px;
   }
