@@ -847,6 +847,10 @@ body:has(.photo-viewer[open]) {
   padding: clamp(30px, 4vw, 52px);
 }
 
+.education-card + .education-card {
+  margin-top: 20px;
+}
+
 .education-time {
   color: var(--raspberry);
   font-size: 0.76rem;
